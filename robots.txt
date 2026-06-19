@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://satinvickersmith.github.io/cn-ckw-com/sitemap.xml

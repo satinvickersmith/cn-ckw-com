@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在数字世界的边缘，一个名叫彩客的主题空间</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            background-color: #f4f4f0;
+            color: #2d2d2d;
+            line-height: 1.7;
+            padding: 2rem 1.5rem;
+        }
+
+        .magazine-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* hero board — 大标题背景区 */
+        .hero-board {
+            background: linear-gradient(145deg, #eae9e2 0%, #d8d7cf 100%);
+            padding: 3.2rem 2.5rem 2.8rem;
+            border-radius: 32px;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+        }
+
+        .hero-board::after {
+            content: "· · ·";
+            position: absolute;
+            right: 2.5rem;
+            bottom: 1.2rem;
+            font-size: 2rem;
+            letter-spacing: 0.5rem;
+            color: #9f9e93;
+            opacity: 0.25;
+        }
+
+        .hero-board h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            color: #1f1f1b;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        .hero-board .subhead {
+            font-size: 1.1rem;
+            color: #5a5a50;
+            max-width: 70%;
+            border-left: 3px solid #9a8f7a;
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        /* 通用卡片 */
+        .card {
+            background: #fffffffa;
+            border-radius: 24px;
+            padding: 2.2rem 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e8e6dd;
+            box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.07);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 380;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            color: #2d2b26;
+            border-bottom: 1px dashed #d9d5c8;
+            padding-bottom: 0.5rem;
+        }
+
+        .card p {
+            margin-bottom: 1.2rem;
+            color: #3b3b36;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .inline-link {
+            color: #6f6b5e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #c4bca9;
+            font-weight: 400;
+            transition: color 0.15s;
+        }
+
+        .inline-link:hover {
+            color: #3f3b2e;
+            text-decoration-color: #7a725e;
+        }
+
+        /* flexible grouping — 两栏场景卡片 */
+        .card-row {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-row .card {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* 页尾区域 — 轻巧访问提示 */
+        .footer-note {
+            margin-top: 2.8rem;
+            padding: 1.8rem 2.5rem;
+            background: #ecebe5;
+            border-radius: 40px 12px 40px 12px;
+            border: 1px solid #d8d4c7;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #4c4a40;
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.7);
+        }
+
+        .footer-note a {
+            color: #4d483b;
+            text-decoration: underline wavy #b3ab98 1px;
+            text-underline-offset: 4px;
+            font-weight: 400;
+            padding: 0 2px;
+            transition: background 0.2s;
+        }
+
+        .footer-note a:hover {
+            background: #d6d0bf;
+            border-radius: 3px;
+        }
+
+        .footer-note .muted {
+            color: #7a776a;
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 0.6rem;
+        }
+
+        /* 小细节：摘录引语 */
+        .pull-quote {
+            font-style: normal;
+            background: #f0ede5;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px 12px 40px 12px;
+            font-size: 1.1rem;
+            color: #3c3a30;
+            margin: 1.8rem 0 1.2rem;
+            border-left: 4px solid #b7ad96;
+        }
+
+        /* FAQ 样式 — 极简列表 */
+        .faq-item {
+            margin-bottom: 0.8rem;
+        }
+        .faq-item strong {
+            display: inline-block;
+            font-weight: 450;
+            color: #2f2d26;
+            margin-right: 0.4rem;
+        }
+        .faq-item span {
+            color: #4d4b42;
+        }
+
+        /* 响应式 */
+        @media (max-width: 720px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .hero-board {
+                padding: 2rem 1.2rem 1.8rem;
+                border-radius: 24px;
+            }
+            .hero-board h1 {
+                font-size: 2rem;
+            }
+            .hero-board .subhead {
+                max-width: 100%;
+                font-size: 1rem;
+            }
+            .card {
+                padding: 1.5rem 1.2rem;
+                border-radius: 20px;
+            }
+            .card h2 {
+                font-size: 1.3rem;
+            }
+            .card-row {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .card-row .card {
+                margin-bottom: 0;
+            }
+            .footer-note {
+                padding: 1.4rem 1.2rem;
+            }
+            .pull-quote {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero-board h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="magazine-wrapper">
+
+    <!-- hero 横幅背景 -->
+    <div class="hero-board">
+        <h1>彩客 · 主题的另一种纹理</h1>
+        <div class="subhead">
+            一个不起眼的角落，收集着分类、标签与连贯的叙事线索。
+        </div>
+    </div>
+
+    <!-- 段落一：背景说明 / 引子 -->
+    <div class="card">
+        <h2>从关键词到脉络</h2>
+        <p>
+            我们在信息流里习惯快速划过，却很少停下来问：一个词背后是否藏着更完整的对话？<strong>彩客</strong>这个站点，并非为了制造新的术语，而是尝试以相对静态的方式，把一些散落的主题重新归拢。没有繁复的仪表盘，没有催促式的推送——它更像一面墙，上面贴着关于特定领域的内容卡片，供人按自己的节奏浏览。
+        </p>
+        <p>
+            站点的构建逻辑也简单：挑选有延展性的主题，围绕它组织文章、笔记或引用。你看到的每个分类都不是随意堆砌，而是经过取舍的“织体”。比如在“文化切片”这一类目里，你能找到关于日常符号的短评；而在“工具与逻辑”中，讨论更偏向方法与结构。这些内容彼此独立，又共享一种克制的语调。
+        </p>
+        <div class="pull-quote">
+            “分类不是为了结束讨论，而是为了让讨论有处可去。”
+        </div>
+        <p>
+            如果你恰好对这样的整理方式感到好奇，或许可以顺着这个入口，去看看<a href="https://cn-ckw.com" class="inline-link">彩客</a>里具体沉淀了哪些内容。不需要注册，也没有弹窗，只是安静地阅读。
+        </p>
+    </div>
+
+    <!-- 段落二：三个具体切面（使用两栏+单卡，展示特点/场景） -->
+    <div class="card-row">
+        <div class="card">
+            <h2>慢速归档</h2>
+            <p>
+                每一篇文章或笔记在被收录前，都会经过一次“是否有留存必要”的筛选。不追求数量，也不追赶热点。有些页面只有几百字，谈论一张照片、一段历史或一个被遗忘的软件。这种慢速归档的方式，让主题不至于膨胀成信息噪音。
+            </p>
+        </div>
+        <div class="card">
+            <h2>可追溯的引用</h2>
+            <p>
+                站点内的许多内容都附带了来源或延伸阅读链接。不是严格的学术格式，但尽量给出上下文。如果你在某个段落里看到一段引文，它通常可以点击跳转到原始出处——这种透明度在今天的网络里越来越少见，但值得保留。
+            </p>
+        </div>
+    </div>
+
+    <!-- 第三张卡片（第三段介绍，独立一行） -->
+    <div class="card">
+        <h2>环境与节奏</h2>
+        <p>
+            整个页面没有设置任何计时器或阅读进度条。没有社交分享按钮，也没有评论区。设计上刻意减少干扰——浅灰背景、低对比度文字、宽行距。你读到哪一段，就停在哪一段。彩客希望提供一种类似翻阅个人笔记的体验：有的部分完整，有的部分只是提纲，但都真诚。<br>
+            如果你愿意，也可以把它看作一座小小的“主题花园”，每个分类都是一条小径，通向不同的植物。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要（非完整，只是片段） -->
+    <div class="card">
+        <h2>一些简短的回答</h2>
+        <div class="faq-item">
+            <strong>Q：</strong><span>内容会经常更新吗？</span>
+        </div>
+        <div class="faq-item">
+            <strong>A：</strong><span>更新不固定，有时一周数篇，有时半月一篇。没有编辑日历。</span>
+        </div>
+        <div class="faq-item">
+            <strong>Q：</strong><span>可以转载或引用里面的文章吗？</span>
+        </div>
+        <div class="faq-item">
+            <strong>A：</strong><span>非商业引用注明出处即可；商业使用请先联系。每篇文章底部通常有说明。</span>
+        </div>
+        <div class="faq-item">
+            <strong>Q：</strong><span>这里和一般的博客有什么不同？</span>
+        </div>
+        <div class="faq-item">
+            <strong>A：</strong><span>更注重主题之间的关联，以及长期留存的价值。你在<a href="https://cn-ckw.com" class="inline-link">彩客</a>里看到的每个分类，背后都有一条相对清晰的编辑线索。</span>
+        </div>
+        <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #6b685c;">
+            （以上只是部分摘要，更完整的 FAQ 收录在站点内对应页面。）
+        </p>
+    </div>
+
+    <!-- 页尾访问提示 — 自然嵌入链接，不使用“点击/进入”等词 -->
+    <div class="footer-note">
+        <p>
+            如果你对上述内容产生了某种兴趣，或者只是想看看一个按主题而非时间线组织的网站长什么样，那么直接去<a href="https://cn-ckw.com">彩客</a>翻一翻。它不大，但也许能给你带来一段不被打扰的阅读时间。
+        </p>
+        <span class="muted">—— 主题的背面，往往比正面更安静 ——</span>
+    </div>
+
+</div>
+</body>
+</html>
